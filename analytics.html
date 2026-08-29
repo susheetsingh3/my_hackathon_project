@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicEye – Analytics</title>
+
+    <!-- COMMON WEBSITE CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ANALYTICS PAGE CSS -->
+    <link rel="stylesheet" href="analytics.css">
+</head>
+
+<body>
+
+    <!-- =========================================================
+         COMMON NAVBAR - SAME AS INDEX.HTML
+    ========================================================== -->
+
+    <header class="navbar">
+
+        <!-- LOGO -->
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                <span>◉</span>
+            </div>
+
+            <div class="logo-text">
+                <strong>CivicEye</strong>
+                <small>SMART CITY</small>
+            </div>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+        <nav class="main-nav">
+
+            <a href="index.html">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="report.html">
+                <span>＋</span>
+                Report Issue
+            </a>
+
+            <a href="map.html">
+                <span>⌖</span>
+                Live Map
+            </a>
+
+            <a href="reports.html">
+                <span>▣</span>
+                My Reports
+            </a>
+
+            <!-- ACTIVE -->
+            <a href="analytics.html" class="active">
+                <span>◒</span>
+                Analytics
+            </a>
+
+        </nav>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="nav-actions">
+
+            <!-- NOTIFICATION -->
+            <button
+                class="notification-btn"
+                id="notificationBtn"
+                type="button"
+                aria-label="Notifications">
+
+                <span class="notification-icon">
+                    ♢
+                </span>
+
+                <span class="notification-dot"></span>
+
+            </button>
+
+
+            <!-- PROFILE -->
+            <button
+                class="profile-btn"
+                id="profileBtn"
+                type="button"
+                aria-label="Profile">
+
+                <div class="avatar">
+                    S
+                </div>
+
+                <div class="profile-info">
+
+                    <strong>Sarika</strong>
+
+                    <span>Citizen</span>
+
+                </div>
+
+                <span class="profile-arrow">
+                    ⌄
+                </span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================== -->
+
+    <main class="analytics-page">
+
+
+        <!-- =====================================================
+             PAGE HEADER
+        ====================================================== -->
+
+        <section class="page-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    CIVIC INTELLIGENCE
+                </span>
+
+                <h1>
+                    City <span>Analytics</span>
+                </h1>
+
+                <p>
+                    Understand civic problems, track resolution
+                    performance and discover important city trends.
+                </p>
+
+            </div>
+
+
+            <div class="date-selector">
+
+                <span>📅</span>
+
+                <select id="timeRange">
+
+                    <option value="7">
+                        Last 7 Days
+                    </option>
+
+                    <option value="30" selected>
+                        Last 30 Days
+                    </option>
+
+                    <option value="90">
+                        Last 3 Months
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             KPI CARDS
+        ====================================================== -->
+
+        <section class="kpi-grid">
+
+
+            <!-- TOTAL ISSUES -->
+
+            <div class="kpi-card">
+
+                <div class="kpi-top">
+
+                    <span>
+                        Total Issues
+                    </span>
+
+                    <div class="kpi-icon blue">
+                        📋
+                    </div>
+
+                </div>
+
+                <strong id="totalIssues">
+                    1,248
+                </strong>
+
+                <div class="growth positive">
+                    ↑ 12.8%
+                    <span>vs last month</span>
+                </div>
+
+            </div>
+
+
+            <!-- RESOLUTION RATE -->
+
+            <div class="kpi-card">
+
+                <div class="kpi-top">
+
+                    <span>
+                        Resolution Rate
+                    </span>
+
+                    <div class="kpi-icon green">
+                        ✓
+                    </div>
+
+                </div>
+
+                <strong>
+                    78.4%
+                </strong>
+
+                <div class="growth positive">
+                    ↑ 6.2%
+                    <span>vs last month</span>
+                </div>
+
+            </div>
+
+
+            <!-- AVG RESOLUTION -->
+
+            <div class="kpi-card">
+
+                <div class="kpi-top">
+
+                    <span>
+                        Avg. Resolution
+                    </span>
+
+                    <div class="kpi-icon orange">
+                        ⏱
+                    </div>
+
+                </div>
+
+                <strong>
+                    2.4 Days
+                </strong>
+
+                <div class="growth positive">
+                    ↓ 18.5%
+                    <span>faster than before</span>
+                </div>
+
+            </div>
+
+
+            <!-- ENGAGEMENT -->
+
+            <div class="kpi-card">
+
+                <div class="kpi-top">
+
+                    <span>
+                        Citizen Engagement
+                    </span>
+
+                    <div class="kpi-icon purple">
+                        👥
+                    </div>
+
+                </div>
+
+                <strong>
+                    4,892
+                </strong>
+
+                <div class="growth positive">
+                    ↑ 21.4%
+                    <span>active citizens</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CHART ROW
+        ====================================================== -->
+
+        <section class="charts-grid">
+
+
+            <!-- REPORT TREND -->
+
+            <div class="chart-card large">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <span class="chart-label">
+                            REPORT ACTIVITY
+                        </span>
+
+                        <h2>
+                            Issues Reported Over Time
+                        </h2>
+
+                    </div>
+
+                    <span class="trend-badge">
+                        ↑ 12.8%
+                    </span>
+
+                </div>
+
+
+                <div class="line-chart">
+
+                    <div class="y-labels">
+
+                        <span>200</span>
+                        <span>150</span>
+                        <span>100</span>
+                        <span>50</span>
+                        <span>0</span>
+
+                    </div>
+
+
+                    <div class="chart-area">
+
+                        <div class="grid-line g1"></div>
+                        <div class="grid-line g2"></div>
+                        <div class="grid-line g3"></div>
+                        <div class="grid-line g4"></div>
+
+
+                        <svg
+                            viewBox="0 0 700 250"
+                            preserveAspectRatio="none">
+
+                            <defs>
+
+                                <linearGradient
+                                    id="areaGradient"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="1">
+
+                                    <stop
+                                        offset="0%"
+                                        stop-opacity=".25" />
+
+                                    <stop
+                                        offset="100%"
+                                        stop-opacity="0" />
+
+                                </linearGradient>
+
+                            </defs>
+
+
+                            <path
+                                class="chart-area-fill"
+                                d="
+                                M0,190
+                                L70,165
+                                L140,175
+                                L210,120
+                                L280,145
+                                L350,90
+                                L420,110
+                                L490,65
+                                L560,90
+                                L630,50
+                                L700,70
+                                L700,250
+                                L0,250
+                                Z
+                                " />
+
+
+                            <polyline
+                                class="chart-line"
+                                points="
+                                0,190
+                                70,165
+                                140,175
+                                210,120
+                                280,145
+                                350,90
+                                420,110
+                                490,65
+                                560,90
+                                630,50
+                                700,70
+                                " />
+
+
+                            <circle
+                                cx="490"
+                                cy="65"
+                                r="6" />
+
+                            <circle
+                                cx="630"
+                                cy="50"
+                                r="6" />
+
+                        </svg>
+
+
+                        <div class="x-labels">
+
+                            <span>Aug 1</span>
+                            <span>Aug 7</span>
+                            <span>Aug 14</span>
+                            <span>Aug 21</span>
+                            <span>Aug 28</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ISSUE DISTRIBUTION -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <span class="chart-label">
+                            ISSUE TYPES
+                        </span>
+
+                        <h2>
+                            Distribution
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="donut-section">
+
+                    <div class="donut">
+
+                        <div class="donut-center">
+
+                            <strong>
+                                1,248
+                            </strong>
+
+                            <span>
+                                Total
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="legend">
+
+                        <div>
+                            <i class="dot road-dot"></i>
+                            <span>Roads</span>
+                            <strong>32%</strong>
+                        </div>
+
+                        <div>
+                            <i class="dot garbage-dot"></i>
+                            <span>Garbage</span>
+                            <strong>24%</strong>
+                        </div>
+
+                        <div>
+                            <i class="dot water-dot"></i>
+                            <span>Water</span>
+                            <strong>18%</strong>
+                        </div>
+
+                        <div>
+                            <i class="dot light-dot"></i>
+                            <span>Streetlights</span>
+                            <strong>15%</strong>
+                        </div>
+
+                        <div>
+                            <i class="dot other-dot"></i>
+                            <span>Other</span>
+                            <strong>11%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             BOTTOM ROW
+        ====================================================== -->
+
+        <section class="bottom-grid">
+
+
+            <!-- STATUS -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <span class="chart-label">
+                            RESOLUTION
+                        </span>
+
+                        <h2>
+                            Issue Status
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="status-bars">
+
+
+                    <div class="status-row">
+
+                        <div class="status-name">
+
+                            <span>
+                                Resolved
+                            </span>
+
+                            <strong>
+                                738
+                            </strong>
+
+                        </div>
+
+                        <div class="bar">
+
+                            <span
+                                class="bar-green"
+                                style="width:78%">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="status-row">
+
+                        <div class="status-name">
+
+                            <span>
+                                In Progress
+                            </span>
+
+                            <strong>
+                                186
+                            </strong>
+
+                        </div>
+
+                        <div class="bar">
+
+                            <span
+                                class="bar-blue"
+                                style="width:42%">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="status-row">
+
+                        <div class="status-name">
+
+                            <span>
+                                Pending
+                            </span>
+
+                            <strong>
+                                324
+                            </strong>
+
+                        </div>
+
+                        <div class="bar">
+
+                            <span
+                                class="bar-orange"
+                                style="width:56%">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HOTSPOTS -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <span class="chart-label">
+                            HIGH ACTIVITY AREAS
+                        </span>
+
+                        <h2>
+                            Issue Hotspots
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hotspot-list">
+
+
+                    <div class="hotspot">
+
+                        <div class="rank">
+                            01
+                        </div>
+
+                        <div class="hotspot-info">
+
+                            <strong>
+                                Main Road
+                            </strong>
+
+                            <span>
+                                148 reports
+                            </span>
+
+                        </div>
+
+                        <div class="hotspot-score">
+                            High
+                        </div>
+
+                    </div>
+
+
+                    <div class="hotspot">
+
+                        <div class="rank">
+                            02
+                        </div>
+
+                        <div class="hotspot-info">
+
+                            <strong>
+                                City Center
+                            </strong>
+
+                            <span>
+                                121 reports
+                            </span>
+
+                        </div>
+
+                        <div class="hotspot-score">
+                            High
+                        </div>
+
+                    </div>
+
+
+                    <div class="hotspot">
+
+                        <div class="rank">
+                            03
+                        </div>
+
+                        <div class="hotspot-info">
+
+                            <strong>
+                                University Road
+                            </strong>
+
+                            <span>
+                                96 reports
+                            </span>
+
+                        </div>
+
+                        <div class="hotspot-score medium">
+                            Medium
+                        </div>
+
+                    </div>
+
+
+                    <div class="hotspot">
+
+                        <div class="rank">
+                            04
+                        </div>
+
+                        <div class="hotspot-info">
+
+                            <strong>
+                                Green Park
+                            </strong>
+
+                            <span>
+                                74 reports
+                            </span>
+
+                        </div>
+
+                        <div class="hotspot-score medium">
+                            Medium
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INSIGHT -->
+
+            <div class="insight-card">
+
+                <div class="insight-icon">
+                    ✨
+                </div>
+
+                <span class="chart-label">
+                    SMART INSIGHT
+                </span>
+
+                <h2>
+                    Roads need attention
+                </h2>
+
+                <p>
+                    Road-related complaints increased by
+                    <strong>18%</strong> this month.
+                    Main Road has the highest number of
+                    unresolved reports.
+                </p>
+
+                <a href="map.html">
+                    Explore Hotspots →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="analytics.js"></script>
+
+    <div id="footer-container"></div>
+
+<link rel="stylesheet" href="footer.css">
+
+<script src="footer.js"></script>
+
+</body>
+
+</html>

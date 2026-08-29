@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicEye – Live City Map</title>
+
+    <!-- COMMON CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- LEAFLET CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- MAP CSS -->
+    <link rel="stylesheet" href="map.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="navbar">
+
+
+    <!-- LOGO -->
+
+    <a href="index.html" class="logo">
+
+        <div class="logo-icon">
+            <span>◉</span>
+        </div>
+
+        <div class="logo-text">
+
+            <strong>CivicEye</strong>
+
+            <small>SMART CITY</small>
+
+        </div>
+
+    </a>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="main-nav">
+
+        <a href="index.html">
+
+            <span>⌂</span>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="report.html">
+
+            <span>＋</span>
+
+            Report Issue
+
+        </a>
+
+
+        <a href="map.html" class="active">
+
+            <span>⌖</span>
+
+            Live Map
+
+        </a>
+
+
+        <a href="reports.html">
+
+            <span>▣</span>
+
+            My Reports
+
+        </a>
+
+
+        <a href="analytics.html">
+
+            <span>◒</span>
+
+            Analytics
+
+        </a>
+
+    </nav>
+
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="nav-actions">
+
+
+        <!-- NOTIFICATION -->
+
+        <button
+            class="notification-btn"
+            id="notificationBtn"
+            type="button"
+            aria-label="Notifications">
+
+            <span class="notification-icon">
+                ♢
+            </span>
+
+            <span class="notification-dot"></span>
+
+        </button>
+
+
+
+        <!-- PROFILE -->
+
+        <button
+            class="profile-btn"
+            id="profileBtn"
+            type="button"
+            aria-label="Profile">
+
+            <div class="avatar">
+                S
+            </div>
+
+            <div class="profile-info">
+
+                <strong>Sarika</strong>
+
+                <span>Citizen</span>
+
+            </div>
+
+            <span class="profile-arrow">
+                ⌄
+            </span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="map-page">
+
+
+    <!-- =====================================================
+         PAGE HEADER
+    ====================================================== -->
+
+    <section class="page-header">
+
+        <div>
+
+            <span class="eyebrow">
+                REAL-TIME CITY MONITORING
+            </span>
+
+            <h1>
+                Live City <span>Map</span>
+            </h1>
+
+            <p>
+                Track civic issues, monitor their status and
+                discover what's happening around your city.
+            </p>
+
+        </div>
+
+
+        <div class="live-status">
+
+            <span class="live-dot"></span>
+
+            LIVE
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         MAP + SIDEBAR
+    ====================================================== -->
+
+    <section class="map-container">
+
+
+        <!-- =================================================
+             REAL SATELLITE MAP
+        ================================================== -->
+
+        <div class="city-map">
+
+            <div id="cityMap"></div>
+
+
+            <!-- MAP SEARCH -->
+
+            <div class="map-search">
+
+                <span>
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="mapSearch"
+                    placeholder="Search area or issue..."
+                    autocomplete="off">
+
+            </div>
+
+
+            <!-- LOCATION BUTTON -->
+
+            <button
+                class="location-btn"
+                type="button"
+                onclick="findLocation()">
+
+                📍
+
+                <span>
+                    Use My Location
+                </span>
+
+            </button>
+
+
+            <!-- CUSTOM ZOOM -->
+
+            <div class="map-controls">
+
+                <button
+                    type="button"
+                    onclick="zoomMap('+')"
+                    aria-label="Zoom in">
+
+                    +
+
+                </button>
+
+                <button
+                    type="button"
+                    onclick="zoomMap('-')"
+                    aria-label="Zoom out">
+
+                    −
+
+                </button>
+
+            </div>
+
+
+            <!-- SATELLITE LABEL -->
+
+            <div class="satellite-badge">
+
+                🛰️ Satellite View
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside class="map-sidebar">
+
+
+            <!-- CITY STATUS -->
+
+            <div class="sidebar-card">
+
+                <div class="card-title">
+
+                    <div>
+
+                        <span class="small-title">
+                            CITY STATUS
+                        </span>
+
+                        <h2>
+                            Today's Overview
+                        </h2>
+
+                    </div>
+
+                    <span class="pulse">
+                        ●
+                    </span>
+
+                </div>
+
+
+                <div class="overview-stats">
+
+
+                    <div class="overview-item">
+
+                        <span class="number red">
+                            08
+                        </span>
+
+                        <span>
+                            Critical
+                        </span>
+
+                    </div>
+
+
+                    <div class="overview-item">
+
+                        <span class="number orange">
+                            24
+                        </span>
+
+                        <span>
+                            In Progress
+                        </span>
+
+                    </div>
+
+
+                    <div class="overview-item">
+
+                        <span class="number green">
+                            56
+                        </span>
+
+                        <span>
+                            Resolved
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FILTERS -->
+
+            <div class="sidebar-card">
+
+                <span class="small-title">
+                    FILTER ISSUES
+                </span>
+
+
+                <div class="filters">
+
+
+                    <button
+                        class="filter active"
+                        type="button"
+                        onclick="filterIssues('all', this)">
+
+                        All
+
+                    </button>
+
+
+                    <button
+                        class="filter"
+                        type="button"
+                        onclick="filterIssues('critical', this)">
+
+                        🔴 Critical
+
+                    </button>
+
+
+                    <button
+                        class="filter"
+                        type="button"
+                        onclick="filterIssues('progress', this)">
+
+                        🟠 Progress
+
+                    </button>
+
+
+                    <button
+                        class="filter"
+                        type="button"
+                        onclick="filterIssues('reported', this)">
+
+                        🔵 Reported
+
+                    </button>
+
+
+                    <button
+                        class="filter"
+                        type="button"
+                        onclick="filterIssues('resolved', this)">
+
+                        🟢 Resolved
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RECENT ACTIVITY -->
+
+            <div class="sidebar-card recent-card">
+
+
+                <div class="recent-header">
+
+                    <span class="small-title">
+                        RECENT ACTIVITY
+                    </span>
+
+                    <span
+                        class="view-all"
+                        onclick="window.location.href='reports.html'">
+
+                        View all
+
+                    </span>
+
+                </div>
+
+
+
+                <div class="issue-list">
+
+
+                    <!-- ISSUE 1 -->
+
+                    <div class="issue-row">
+
+                        <div class="issue-icon red-bg">
+                            ⚠
+                        </div>
+
+                        <div class="issue-info">
+
+                            <strong>
+                                Pothole on Main Street
+                            </strong>
+
+                            <span>
+                                12 minutes ago
+                            </span>
+
+                        </div>
+
+                        <span class="status red-text">
+                            Critical
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- ISSUE 2 -->
+
+                    <div class="issue-row">
+
+                        <div class="issue-icon orange-bg">
+                            💡
+                        </div>
+
+                        <div class="issue-info">
+
+                            <strong>
+                                Streetlight Failure
+                            </strong>
+
+                            <span>
+                                25 minutes ago
+                            </span>
+
+                        </div>
+
+                        <span class="status orange-text">
+                            Working
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- ISSUE 3 -->
+
+                    <div class="issue-row">
+
+                        <div class="issue-icon blue-bg">
+                            💧
+                        </div>
+
+                        <div class="issue-info">
+
+                            <strong>
+                                Water Leakage
+                            </strong>
+
+                            <span>
+                                42 minutes ago
+                            </span>
+
+                        </div>
+
+                        <span class="status blue-text">
+                            Reported
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- ISSUE 4 -->
+
+                    <div class="issue-row">
+
+                        <div class="issue-icon green-bg">
+                            ✓
+                        </div>
+
+                        <div class="issue-info">
+
+                            <strong>
+                                Garbage Overflow
+                            </strong>
+
+                            <span>
+                                1 hour ago
+                            </span>
+
+                        </div>
+
+                        <span class="status green-text">
+                            Resolved
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         POPUP
+    ====================================================== -->
+
+    <div
+        class="issue-popup"
+        id="issuePopup">
+
+        <button
+            class="close-popup"
+            type="button"
+            onclick="closeIssue()">
+
+            ×
+
+        </button>
+
+
+        <div class="popup-icon" id="popupIcon">
+            ⚠
+        </div>
+
+
+        <div>
+
+            <span class="small-title">
+                CIVIC ISSUE
+            </span>
+
+            <h3 id="popupTitle">
+                Pothole on Main Street
+            </h3>
+
+            <p id="popupStatus">
+                Critical
+            </p>
+
+            <small id="popupTime">
+                Reported 12 min ago
+            </small>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =========================================================
+     LEAFLET JS
+========================================================= -->
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+
+<!-- MAP JS -->
+
+<script src="map.js"></script>
+<div id="footer-container"></div>
+
+<link rel="stylesheet" href="footer.css">
+
+<script src="footer.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicEye – Smart Civic Issue Reporter</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <!-- LOGO -->
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                <span>◉</span>
+            </div>
+
+            <div class="logo-text">
+                <strong>CivicEye</strong>
+                <small>SMART CITY</small>
+            </div>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+        <nav class="main-nav">
+
+            <a href="index.html" class="active">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="report.html">
+                <span>＋</span>
+                Report Issue
+            </a>
+
+            <a href="map.html">
+                <span>⌖</span>
+                Live Map
+            </a>
+
+            <a href="reports.html">
+                <span>▣</span>
+                My Reports
+            </a>
+
+            <a href="analytics.html">
+                <span>◒</span>
+                Analytics
+            </a>
+
+        </nav>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="nav-actions">
+
+            <button class="notification-btn" id="notificationBtn">
+
+                <span class="notification-icon">
+                    ♢
+                </span>
+
+                <span class="notification-dot"></span>
+
+            </button>
+
+
+            <button class="profile-btn" id="profileBtn">
+
+                <div class="avatar">
+                    S
+                </div>
+
+                <div class="profile-info">
+
+                    <strong>Sarika</strong>
+
+                    <span>Citizen</span>
+
+                </div>
+
+                <span class="profile-arrow">
+                    ⌄
+                </span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main>
+
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero">
+
+            <!-- LEFT CONTENT -->
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    SMART CIVIC REPORTING
+                </span>
+
+
+                <h1>
+                    Make Your City
+                    <span>Better.</span>
+                </h1>
+
+
+                <p>
+                    Report civic problems. Track their progress.
+                    Help build a cleaner, safer and smarter city.
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a href="report.html" class="primary-btn">
+                        Report an Issue
+                        <span>→</span>
+                    </a>
+
+                    <a href="map.html" class="secondary-btn">
+                        Explore Live Map
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT VISUAL -->
+
+            <div class="hero-visual">
+
+                <div class="city-glow"></div>
+
+
+                <!-- FLOATING CARD -->
+
+                <div class="floating-card card-one">
+
+                    <div class="mini-icon">
+                        🚧
+                    </div>
+
+                    <div>
+                        <strong>Road Issue</strong>
+                        <small>Reported nearby</small>
+                    </div>
+
+                    <span class="status-live">
+                        ●
+                    </span>
+
+                </div>
+
+
+                <div class="floating-card card-two">
+
+                    <div class="mini-icon green-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <strong>Issue Resolved</strong>
+                        <small>2 hours ago</small>
+                    </div>
+
+                </div>
+
+
+                <!-- CITY ILLUSTRATION -->
+
+                <div class="city-scene">
+
+                    <div class="sun"></div>
+
+                    <div class="building building-one">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="building building-two">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="building building-three">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+
+                    <!-- ROAD -->
+
+                    <div class="road">
+
+                        <div class="road-line"></div>
+                        <div class="road-line"></div>
+                        <div class="road-line"></div>
+
+                    </div>
+
+
+                    <!-- TREE -->
+
+                    <div class="tree tree-one">
+
+                        <div class="tree-top"></div>
+
+                        <div class="tree-trunk"></div>
+
+                    </div>
+
+
+                    <div class="tree tree-two">
+
+                        <div class="tree-top"></div>
+
+                        <div class="tree-trunk"></div>
+
+                    </div>
+
+
+                    <!-- LOCATION PIN -->
+
+                    <div class="map-pin">
+                        <span>●</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="statistics">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    📋
+                </div>
+
+                <div>
+
+                    <span>Total Reports</span>
+
+                    <strong
+                        class="counter"
+                        data-target="1248">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    ⏳
+                </div>
+
+                <div>
+
+                    <span>Pending</span>
+
+                    <strong
+                        class="counter"
+                        data-target="324">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    ⚙
+                </div>
+
+                <div>
+
+                    <span>In Progress</span>
+
+                    <strong
+                        class="counter"
+                        data-target="186">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    ✓
+                </div>
+
+                <div>
+
+                    <span>Resolved</span>
+
+                    <strong
+                        class="counter"
+                        data-target="738">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= QUICK ACTIONS ================= -->
+
+        <section class="quick-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        QUICK ACCESS
+                    </span>
+
+                    <h2>
+                        What would you like to do?
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-grid">
+
+
+                <a href="report.html" class="quick-card">
+
+                    <div class="quick-icon blue-bg">
+                        ＋
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Report an Issue
+                        </h3>
+
+                        <p>
+                            Tell us about a civic problem
+                        </p>
+
+                    </div>
+
+                    <span class="quick-arrow">
+                        →
+                    </span>
+
+                </a>
+
+
+                <a href="map.html" class="quick-card">
+
+                    <div class="quick-icon cyan-bg">
+                        ⌖
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Explore Live Map
+                        </h3>
+
+                        <p>
+                            See issues reported around you
+                        </p>
+
+                    </div>
+
+                    <span class="quick-arrow">
+                        →
+                    </span>
+
+                </a>
+
+
+                <a href="reports.html" class="quick-card">
+
+                    <div class="quick-icon purple-bg">
+                        ▣
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Track My Reports
+                        </h3>
+
+                        <p>
+                            Check the status of your reports
+                        </p>
+
+                    </div>
+
+                    <span class="quick-arrow">
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ================= SCRIPT ================= -->
+
+    <script src="script.js"></script>
+    <!-- ================= FOOTER ================= -->
+
+<div id="footer-container"></div>
+
+<link rel="stylesheet" href="footer.css">
+
+<script src="footer.js"></script>
+
+</body>
+
+</html>
